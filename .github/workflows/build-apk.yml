@@ -39,8 +39,6 @@ jobs:
           java-version: 21
 
       # 4) إعداد Android SDK (متوفر افتراضياً على ubuntu-latest، نضمن وجوده)
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       # 5) تثبيت اعتماديات المشروع
       - name: Install dependencies
