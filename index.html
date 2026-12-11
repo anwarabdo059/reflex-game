@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="تحدي سرعة البديهة — لعبة اختبار رد الفعل والتركيز باللغة العربية">
+    <title>تحدي سرعة البديهة</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>تحدي سرعة البديهة</h1>
+        <button id="menu-btn">القائمة</button>
+    </header>
+
+    <main>
+        <!-- القائمة الرئيسية -->
+        <section id="menu">
+            <h2>اختر وضع اللعب</h2>
+
+            <div class="game-mode" data-mode="stroop">
+                <h3>1. تحدي الألوان (Stroop Test)</h3>
+                <p>كلمة "أحمر" مكتوبة بلون أزرق — اضغط زر "أزرق" قبل انتهاء الوقت</p>
+            </div>
+
+            <div class="game-mode" data-mode="target">
+                <h3>2. الهدف السريع</h3>
+                <p>لمس الدوائر الخضراء فقط، وتجنب الحمراء — تظهر وتختفي بسرعة</p>
+            </div>
+
+            <div class="game-mode" data-mode="reaction">
+                <h3>3. اختبار رد الفعل</h3>
+                <p>الخلفية تتحول من أحمر إلى أخضر — قس سرعتك بالمللي ثانية</p>
+            </div>
+
+            <button id="ad-btn">شاهد إعلاناً للحصول على فرصة إضافية</button>
+        </section>
+
+        <!-- حاوية اللعب -->
+        <section id="game-container" class="hidden">
+            <div id="ui">
+                <div id="score">Score: 0</div>
+                <div id="high-score">High Score: 0</div>
+                <div id="lives">قلوب: 3</div>
+                <button id="night-mode-toggle">الوضع النهاري</button>
+            </div>
+
+            <div id="game-display"></div>
+
+            <div id="controls">
+                <button class="btn-secondary" id="back-btn">القائمة</button>
+                <button class="btn-primary" id="retry-btn">إعادة</button>
+            </div>
+        </section>
+
+        <div id="toast"></div>
+    </main>
+
+    <!-- ترتيب التحميل مهم: الصوت أولاً، ثم الإعلانات، ثم المنطق الرئيسي -->
+    <script src="js/audio.js"></script>
+    <script src="js/ads.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

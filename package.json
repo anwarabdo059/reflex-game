@@ -1,0 +1,30 @@
+{
+  "name": "reflex-game",
+  "version": "1.0.0",
+  "description": "تحدي سرعة البديهة — لعبة أندرويد لاختبار رد الفعل والتركيز باللغة العربية (Capacitor + AdMob)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cap:add-android": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "cap:run": "cap run android",
+    "android:build-debug": "cd android && gradlew assembleDebug"
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": [
+    "arabic",
+    "reflex",
+    "game",
+    "android",
+    "capacitor",
+    "admob"
+  ],
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor-community/admob": "^9.0.0"
+  }
+}

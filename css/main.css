@@ -1,0 +1,497 @@
+/* ============================================================
+   reflex-game — التصميم الكامل (الأطر، الألوان، الخطوط)
+   “Mobile-First” — للويب العربي، Dark Mode افتراضياً
+   ============================================================ */
+
+/* ----------- المتغيرات (النظام الليلي / النهاري) ----------- */
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --surface: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --card-radius: 20px;
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.night-mode {
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --surface: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent: #22d3ee;
+  --accent-glow: rgba(34, 211, 238, 0.25);
+  --green: #4ade80;
+  --red: #f87171;
+}
+
+/* ----------- إعادة تعيين أساسية ----------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ----------- الهيدر ----------- */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--surface);
+  z-index: 100;
+}
+
+header h1 {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+#menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), background var(--transition);
+}
+
+#menu-btn:active { transform: scale(0.95); }
+
+/* ----------- المحتوى الرئيسي ----------- */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 100px 16px 80px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ----------- قائمة الأوضاع ----------- */
+#menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+#menu h2 {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 900;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.game-mode {
+  width: 100%;
+  padding: 22px 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--surface);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.game-mode::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--accent));
+  opacity: 0.8;
+}
+
+.game-mode:active { transform: scale(0.98); }
+
+.game-mode h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.game-mode p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ----------- حاوية اللعب ----------- */
+#game-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+/* ----------- شريط النقاط العلوي ----------- */
+#ui {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 40;
+}
+
+#ui #score,
+#ui #high-score,
+#ui #lives {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+#ui #score { color: var(--accent); text-shadow: 0 0 8px var(--accent-glow); }
+#ui #high-score { color: var(--yellow); }
+#ui #lives { font-size: 1rem; }
+
+#night-mode-toggle {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: all var(--transition);
+}
+
+#night-mode-toggle:active { transform: scale(0.95); }
+
+/* ----------- منطقة العرض ============= */
+#game-display {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-height: 400px;
+  padding: 8px 0;
+}
+
+/* === 1. Stroop (تحدي الألوان) === */
+.stroop-word {
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-weight: 900;
+  text-align: center;
+  min-height: 1.2em;
+  user-select: none;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+
+.stroop-timer {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.3em;
+}
+
+.stroop-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 0 4px;
+}
+
+.stroop-btn {
+  min-height: 64px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 8px 16px rgba(0,0,0,0.2);
+  transition: transform 0.08s, box-shadow 0.08s;
+  touch-action: manipulation;
+}
+
+.stroop-btn:active {
+  transform: translateY(5px);
+  box-shadow: none;
+}
+
+/* === 2. الهدف السريع (Target) === */
+#target-hint {
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent);
+  min-height: 1.4rem;
+}
+
+#target-score {
+  font-size: 1.3rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.target-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 380px;
+  max-height: 45vh;
+  background: var(--bg-secondary);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  border: 2px solid var(--surface);
+}
+
+.target-circle {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.12), inset 0 -3px 6px rgba(0,0,0,0.2);
+  touch-action: manipulation;
+  will-change: transform, opacity;
+}
+
+.target-circle.green { background: var(--green); }
+.target-circle.red   { background: var(--red); }
+.target-circle:active { transform: scale(0.88); }
+
+/* === 3. اختبار رد الفعل (Reaction) === */
+.reaction-stage {
+  width: 100%;
+  min-height: 320px;
+  height: clamp(280px, 55vh, 400px);
+  border-radius: var(--card-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.2s;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.reaction-stage.waiting { background: var(--red); }
+.reaction-stage.ready   { background: var(--green); }
+
+#reaction-result {
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  font-weight: 900;
+  color: var(--accent);
+  text-align: center;
+  text-shadow: 0 0 14px var(--accent-glow);
+  font-variant-numeric: tabular-nums;
+  padding: 8px 16px;
+}
+
+#reaction-instructions {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ----------- أزرار التحكم ----------- */
+#controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6px;
+}
+
+.btn-primary, .btn-secondary {
+  flex: 1;
+  min-height: 56px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  color: #fff;
+}
+
+.btn-primary:active { transform: scale(0.96); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+  background: #475569;
+}
+
+/* ----------- زر الإعلان ----------- */
+#ad-btn {
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--yellow), #d97706);
+  background-size: 200% 100%;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-top: 8px;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.5), var(--shadow);
+  transition: all var(--transition);
+  animation: gradientShift 3s ease infinite;
+  touch-action: manipulation;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#ad-btn:active { transform: scale(0.96); }
+
+#ad-btn.loading {
+  opacity: 0.65;
+  pointer-events: none;
+  animation: none;
+}
+
+/* ----------- رسالة التوست (toast) ----------- */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  max-width: calc(100vw - 32px);
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--surface);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 200;
+  text-align: center;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ----------- دعم الشاشات الكبيرة ----------- */
+@media (min-width: 768px) {
+  header h1 { font-size: 1.6rem; }
+  #menu h2 { font-size: 2.2rem; }
+  .game-mode { padding: 26px 26px; }
+  #ui #score, #ui #high-score, #ui #lives { font-size: 1.1rem; }
+  .target-stage { max-width: 460px; max-height: 50vh; }
+  .stroop-buttons { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ----------- أيقونة MenuBtn على المحمول ----------- */
+@media (max-width: 380px) {
+  header { padding: 0 14px; height: 64px; }
+  main { padding-top: 88px; }
+  .stroop-buttons { gap: 10px; }
+  .stroop-btn { min-height: 58px; font-size: 1.05rem; }
+  #reaction-instructions { font-size: 0.95rem; }
+}
+
+/* ----------- منع التكبير المزدوج على اللمس ----------- */
+@media (pointer: coarse) {
+  * { touch-action: manipulation; }
+}

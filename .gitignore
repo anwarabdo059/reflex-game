@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Capacitor / Android build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+.gradle/
+build/
+
+# Local config / secrets
+local.properties
+*.keystore
+keystore.properties
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
