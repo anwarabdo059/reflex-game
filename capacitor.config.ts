@@ -1,7 +1,7 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+﻿import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.reflexgame.app',
+  appId: 'com.anwarabdo.reflexgame',
   appName: 'تحدي سرعة البديهة',
   webDir: 'www',
   server: {
