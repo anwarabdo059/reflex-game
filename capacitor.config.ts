@@ -1,16 +1,16 @@
-﻿import type { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.anwarabdo.reflexgame',
-  appName: 'تحدي سرعة البديهة',
+  appId: 'com.abdelkabir.reflexchallenge',
+  appName: '???? ???? ???????',
   webDir: 'www',
   server: {
     androidScheme: 'https',
   },
   android: {
     allowMixedContent: false,
-    // @capacitor-community/admob يقرأ App ID من meta-data في AndroidManifest.xml
-    // (انظر التعليمات أدناه في README-ANDROID.md)
+    // @capacitor-community/admob ???? App ID ?? meta-data ?? AndroidManifest.xml
+    // (???? ????????? ????? ?? README-ANDROID.md)
   },
   plugins: {
     SplashScreen: {
